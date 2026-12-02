@@ -5,6 +5,7 @@ import os
 import pandas as pd
 import streamlit as st
 
+import conclusao
 import config
 import dados
 import demo
@@ -115,8 +116,9 @@ st.title("⚽ Painel Operacional de Cursos")
 st.markdown("**Versão de demonstração com dados fictícios.** Use as abas abaixo para gerar avisos, responder dúvidas dos alunos ou ver os testes de hipóteses. "
             "Os textos são **rascunhos**: revise antes de enviar.")
 
-aba_avisos, aba_atendimento, aba_email, aba_resumo, aba_hip = st.tabs(
-    ["📢 Gerador de Avisos", "💬 Assistente WhatsApp", "✉️ Assistente de E-mail", "📊 Resumo", "🧪 Hipóteses"])
+aba_avisos, aba_atendimento, aba_email, aba_resumo, aba_hip, aba_fim = st.tabs(
+    ["📢 Gerador de Avisos", "💬 Assistente WhatsApp", "✉️ Assistente de E-mail", "📊 Resumo", "🧪 Hipóteses",
+     "🏁 Conclusão"])
 
 # ---------------------------- aba 1: avisos ---------------------------------
 with aba_avisos:
@@ -328,3 +330,7 @@ with aba_resumo:
 # ---------------------------- aba 5: hipóteses ------------------------------
 with aba_hip:
     hipoteses.mostrar(config.ARQ_CBF, config.ABA_CBF, dados.assinatura_arquivos())
+
+# ---------------------------- aba 6: conclusão ------------------------------
+with aba_fim:
+    conclusao.mostrar(config.ARQ_CBF, config.ABA_CBF, dados.assinatura_arquivos())

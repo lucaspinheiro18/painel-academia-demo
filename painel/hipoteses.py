@@ -82,7 +82,7 @@ def cabecalho(codigo, titulo, h0, h1, teste):
     c1, c2 = st.columns(2)
     c1.markdown(f"**H₀:** {h0}")
     c2.markdown(f"**H₁:** {h1}")
-    st.caption(f"Teste: {teste}")
+    st.markdown(f"**Teste: {teste}**")
 
 
 def perm_chi2(grupo, y, n_sim=5000, semente=1):
@@ -110,8 +110,8 @@ def perm_chi2(grupo, y, n_sim=5000, semente=1):
 # ----------------------------------------------------------------------------
 # hipóteses
 # ----------------------------------------------------------------------------
-def h1(d):
-    cabecalho("H1", "Duração da fase online por tipo de curso",
+def h1(d, codigo="H1"):
+    cabecalho(codigo, "Duração da fase online por tipo de curso",
               "a duração da fase online é a mesma em todos os tipos de curso.",
               "pelo menos um tipo de curso tem duração diferente.",
               "Kruskal-Wallis (comparações em pares: Mann-Whitney com correção de Holm). Tamanho de efeito: ε².")
@@ -238,8 +238,8 @@ def h3(d):
              "não rejeitamos H₀: não há evidência de diferença entre as licenças.")
 
 
-def h4(d):
-    cabecalho("H4", "Distribuição das turmas pelos meses do ano",
+def h4(d, codigo="H4"):
+    cabecalho(codigo, "Distribuição das turmas pelos meses do ano",
               "as turmas começam de forma uniforme ao longo dos meses.",
               "o início das turmas se concentra em alguns meses.",
               "Qui-quadrado de aderência à distribuição uniforme.")
@@ -306,4 +306,4 @@ def mostrar(caminho: str, aba: str, assinatura=None):
     for i, f in enumerate(HIPOTESES_NO_APP):
         if i:
             st.divider()
-        f(d)
+        f(d, codigo=f"H{i + 1}")  # numeração da tela: H1, H2 (no relatório, a 2ª é a H4)
